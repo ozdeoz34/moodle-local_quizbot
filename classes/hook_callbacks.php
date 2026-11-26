@@ -29,6 +29,36 @@ namespace local_quizbot;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class hook_callbacks {
+    /** @var string[] The plugin's items that belong on the line of tabs rather than under "More". */
+    private const TAB_KEYS = ['local_quizbot_analysis', 'local_quizbot_myprogress'];
+
+    /**
+     * Moodle 5.3 draws the line of tabs with a React component that takes its items, and which of them stay under
+     * "More", from the page as the server wrote it, so amd/src/navtab.js can no longer move ours. From 5.3 the mark is
+     * lifted here instead, just before the page header is drawn; the component then shows our items on the line, and
+     * moves them back under "More" itself when the screen is too narrow. Earlier versions keep the script.
+     *
+     * @param \core\hook\output\before_http_headers $hook
+     */
+    public static function before_http_headers(\core\hook\output\before_http_headers $hook): void {
+        global $CFG, $PAGE;
+
+        if ((int) $CFG->branch < 503 || during_initial_install() || !$PAGE->course || (int) $PAGE->course->id === SITEID
+                || !$PAGE->has_secondary_navigation()) {
+            return;
+        }
+        try {
+            foreach ($PAGE->secondarynav->children as $node) {
+                if (in_array($node->key, self::TAB_KEYS, true)) {
+                    $node->set_force_into_more_menu(false);
+                }
+            }
+        } catch (\Throwable $e) {
+            // Only the place of two links is at stake: never stop the page for it.
+            debugging('local_quizbot: tabs left under More: ' . $e->getMessage(), DEBUG_DEVELOPER);
+        }
+    }
+
     /**
      * Loads the scripts on a quiz's pages, for users who may use Quizbot on that quiz or see its analysis.
      *

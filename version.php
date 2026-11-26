@@ -25,9 +25,9 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'local_quizbot';
-$plugin->version = 2026101600;
+$plugin->version = 2026112600;
 $plugin->requires = 2022112800;        // Moodle 4.1.
-// Tested on 4.1, 4.2, 4.3, 4.4, 4.5, 5.0, 5.1 and 5.2 (stage); PHPUnit also on 4.1 with PHP 7.4 and on PostgreSQL.
-$plugin->supported = [401, 502];
+// Tested on 4.1, 4.2, 4.3, 4.4, 4.5, 5.0, 5.1, 5.2 and 5.3 (stage); PHPUnit also on 4.1 with PHP 7.4 and on PostgreSQL.
+$plugin->supported = [401, 503];
 $plugin->maturity = MATURITY_STABLE;
-$plugin->release = '1.2.3';
+$plugin->release = '1.2.4';

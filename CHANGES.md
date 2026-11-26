@@ -1,5 +1,12 @@
 # Changes
 
+## 1.2.4 (2026-11-26)
+
+- Moodle 5.3 supported (tested on 5.3.1+). Every part of the plugin works there as before.
+- Moodle 5.3 draws a quiz's and a course's line of tabs in a new way, which kept "Quizbot Analysis" and "My progress"
+  under "More". They are on the line of tabs again, as in earlier versions, and go back under "More" by themselves
+  when the screen is too narrow. "Generate with Quizbot" stays under "More": its own button is on the quiz's pages.
+
 ## 1.2.3 (2026-10-16)
 
 - Backup and restore: a course backup now carries Quizbot's own data, so a restored or duplicated course keeps it.
