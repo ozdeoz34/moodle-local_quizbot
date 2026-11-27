@@ -43,8 +43,10 @@ class hook_callbacks {
     public static function before_http_headers(\core\hook\output\before_http_headers $hook): void {
         global $CFG, $PAGE;
 
-        if ((int) $CFG->branch < 503 || during_initial_install() || !$PAGE->course || (int) $PAGE->course->id === SITEID
-                || !$PAGE->has_secondary_navigation()) {
+        if ((int) $CFG->branch < 503 || during_initial_install() || !$PAGE->course) {
+            return;
+        }
+        if ((int) $PAGE->course->id === SITEID || !$PAGE->has_secondary_navigation()) {
             return;
         }
         try {
